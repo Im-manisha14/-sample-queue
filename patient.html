@@ -1,58 +1,232 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Patient Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal - Q-Free Health</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Q-Free Health</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="patient.html">Book Appointment</a>
-      <a href="hospital.html">Hospital</a>
-    </nav>
+    <div class="header-content">
+      <a href="index.html" class="logo">Q-Free Health</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="patient.html" class="active">Patient Portal</a>
+        <a href="hospital.html">Hospital Dashboard</a>
+        <a href="hospitals.html">Our Hospitals</a>
+      </nav>
+    </div>
   </header>
 
-  <h2>Book Your Appointment</h2>
+  <main>
+    <div class="page-header">
+      <h1>Patient Portal</h1>
+      <p>Manage your healthcare appointments with ease</p>
+    </div>
 
-  <div class="card">
-    <label>Name</label>
-    <input id="pname" placeholder="Enter your name" required>
+    <!-- Appointments Dashboard -->
+    <div class="appointments-dashboard hidden" id="appointmentsDashboard">
+      <div class="container">
+        <div class="dashboard-header">
+          <h2>Your Appointments</h2>
+          <div class="dashboard-actions">
+            <button class="btn btn-warning" onclick="editFromDashboard()" id="editAppointmentBtn">
+              Edit Current Appointment
+            </button>
+            <button class="btn btn-primary" onclick="showBookingForm()">
+              Book New Appointment
+            </button>
+          </div>
+        </div>
 
-    <label>Hospital</label>
-    <select id="hospital" required>
-      <option value="">Select Hospital</option>
-      <option>City Clinic</option>
-      <option>HealthPlus Hospital</option>
-    </select>
+        <div class="appointments-grid">
+          <div class="appointment-card" id="currentAppointment">
+            <!-- Current appointment will be populated here -->
+          </div>
+        </div>
 
-    <label>Doctor</label>
-    <select id="doctor" required>
-      <option value="">Select Doctor</option>
-      <option>Dr. Rao</option>
-      <option>Dr. Singh</option>
-    </select>
+        <div class="appointment-history">
+          <h3>Appointment History</h3>
+          <div class="history-list" id="appointmentHistory">
+            <!-- Previous appointments will be listed here -->
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <label>Preferred Time</label>
-    <input id="ptime" placeholder="10:00 AM" required>
+    <!-- Booking Form -->
+    <div class="patient-form-container" id="bookingFormContainer">
+      <!-- Edit Mode Indicator -->
+      <div class="edit-mode-banner hidden" id="editModeBanner">
+        <div class="edit-mode-content">
+          <span class="edit-icon"></span>
+          <div class="edit-text">
+            <h4>Edit Mode Active</h4>
+            <p>You are currently editing your existing appointment. Make changes below and click "Update Appointment" to save.</p>
+          </div>
+          <button class="btn btn-outline" onclick="cancelEdit()">Cancel Edit</button>
+        </div>
+      </div>
 
-    <button onclick="book()">Book Appointment</button>
-    <button style="background:#e53935" onclick="cancel()">Cancel Appointment</button>
+      <form id="appointmentForm" class="appointment-form">
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pname">Full Name *</label>
+              <input id="pname" type="text" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="pemail">Email Address *</label>
+              <input id="pemail" type="email" placeholder="your.email@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pphone">Phone Number *</label>
+              <input id="pphone" type="tel" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label for="page">Age</label>
+              <input id="page" type="number" placeholder="25" min="1" max="120">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pgender">Gender</label>
+              <select id="pgender">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="healthid">Health ID (Optional)</label>
+              <input id="healthid" type="text" placeholder="Your existing health ID">
+            </div>
+          </div>
+        </div>
 
-    <div id="status"></div>
-  </div>
+        <div class="form-section">
+          <h3>Appointment Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hospital">Hospital *</label>
+              <select id="hospital" required>
+                <option value="">Select Hospital</option>
+                <option value="KMCH (Kovai Medical Center Hospital)">KMCH (Kovai Medical Center Hospital)</option>
+                <option value="PSG Institute of Medical Sciences">PSG Institute of Medical Sciences</option>
+                <option value="Ramakrishna Hospital">Ramakrishna Hospital</option>
+                <option value="Royal Care Super Speciality Hospital">Royal Care Super Speciality Hospital</option>
+                <option value="Ganga Medical Centre">Ganga Medical Centre</option>
+                <option value="Ashwin Hospital">Ashwin Hospital</option>
+                <option value="Lifecare Medical Centre">Lifecare Medical Centre</option>
+                <option value="Morpheus Sri Ganesh Fertility Center">Morpheus Sri Ganesh Fertility Center</option>
+                <option value="Endoscopic & Laparoscopic Center Of Excellence">Endoscopic & Laparoscopic Center</option>
+                <option value="Motherhood Hospital">Motherhood Hospital</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="doctor">Doctor *</label>
+              <select id="doctor" required>
+                <option value="">Select Doctor</option>
+                <optgroup label="General Medicine">
+                  <option value="Dr. M. Gopinath">Dr. M. Gopinath - General Physician</option>
+                  <option value="Dr. J. Syed Ansari">Dr. J. Syed Ansari - General Physician</option>
+                  <option value="Dr. K. Radha Chandran">Dr. K. Radha Chandran - Family Physician</option>
+                  <option value="Dr. Mohamedmusthafa">Dr. Mohamedmusthafa - General Physician</option>
+                </optgroup>
+                <optgroup label="Cardiology">
+                  <option value="Dr. S. Saravanan">Dr. S. Saravanan - Interventional Cardiologist</option>
+                  <option value="Dr. Visalatchi">Dr. Visalatchi - Clinical Cardiologist</option>
+                </optgroup>
+                <optgroup label="Orthopedics">
+                  <option value="Dr. M. Saleem">Dr. M. Saleem - Chief Orthopedic Surgeon</option>
+                  <option value="Dr. C. M. Bavithran">Dr. C. M. Bavithran - Orthopedic Surgeon</option>
+                </optgroup>
+                <optgroup label="Gynecology & Obstetrics">
+                  <option value="Dr. N. Sudha Balaji">Dr. N. Sudha Balaji - Gynecologist</option>
+                  <option value="Dr. Prasanna Vadakkepat">Dr. Prasanna Vadakkepat - Gynecologist</option>
+                  <option value="Dr. Revathi">Dr. Revathi - Gynecologist</option>
+                  <option value="Dr. Sathya Prabha">Dr. Sathya Prabha - Gynecologist</option>
+                </optgroup>
+                <optgroup label="Pediatrics">
+                  <option value="Dr. J. Vinothini Britto">Dr. J. Vinothini Britto - Pediatrician</option>
+                  <option value="Dr. Srividya Krishna Moorthy">Dr. Srividya Krishna Moorthy - Pediatrician</option>
+                  <option value="Dr. Saranya">Dr. Saranya - Pediatrician</option>
+                  <option value="Dr. Karthik B">Dr. Karthik B - Pediatrician</option>
+                  <option value="Dr. Ashok Kumar S">Dr. Ashok Kumar S - Pediatrician</option>
+                </optgroup>
+                <optgroup label="Neurology & Neurosurgery">
+                  <option value="Dr. B. Sivasubramaniayan">Dr. B. Sivasubramaniayan - Neuro Surgeon</option>
+                  <option value="Dr. G. Rajasekaran">Dr. G. Rajasekaran - Neuro Surgeon</option>
+                  <option value="Dr. S. N. Sri Devi">Dr. S. N. Sri Devi - Neuro Physician</option>
+                  <option value="Dr. C. Sureshkanna">Dr. C. Sureshkanna - Neuro Physician</option>
+                </optgroup>
+                <optgroup label="Other Specialties">
+                  <option value="Dr. S. Deepan">Dr. S. Deepan - Emergency Physician</option>
+                  <option value="Dr. K. Saravanakumar">Dr. K. Saravanakumar - Nephrologist</option>
+                  <option value="Dr. S. Mohamed Raffi">Dr. S. Mohamed Raffi - Psychiatrist</option>
+                  <option value="Dr. G.E. Rajagopal">Dr. G.E. Rajagopal - Pulmonologist</option>
+                  <option value="Dr. I. Chakkaravarthy">Dr. I. Chakkaravarthy - ENT Surgeon</option>
+                  <option value="Dr. R. Balamurali">Dr. R. Balamurali - Plastic Surgeon</option>
+                  <option value="Dr. Swetha T">Dr. Swetha T - Dermatologist</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pdate">Preferred Date *</label>
+              <input id="pdate" type="date" required>
+            </div>
+            <div class="form-group">
+              <label for="ptime">Preferred Time</label>
+              <select id="ptime">
+                <option value="">Any Available Time</option>
+                <option value="09:00">09:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="15:00">03:00 PM</option>
+                <option value="16:00">04:00 PM</option>
+                <option value="17:00">05:00 PM</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="symptoms">Symptoms/Reason for Visit</label>
+            <textarea id="symptoms" rows="3" placeholder="Briefly describe your symptoms or reason for the visit"></textarea>
+          </div>
+        </div>
 
-  <div class="hospital-info">
-    <h3>🏥 Hospital Details</h3>
-    <p><b>City Clinic</b> — Fast and affordable care for all.</p>
-    <p>Address: 22 Health Street, Chennai</p>
-    <p>Doctors: Dr. Rao (General Physician), Dr. Singh (Cardiologist)</p>
-    <p>Timings: 8:00 AM – 6:00 PM</p>
-  </div>
+        <div class="form-actions" id="formActions">
+          <button type="button" class="btn btn-primary" onclick="book()" id="bookBtn">
+            Book Appointment
+          </button>
+          <button type="button" class="btn btn-success hidden" onclick="updateAppointment()" id="updateBtn">
+            Update Appointment
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="editAppointment()" id="editBtn">
+            Edit Current Appointment
+          </button>
+          <button type="button" class="btn btn-danger" onclick="cancel()" id="cancelBtn">
+            Cancel Appointment
+          </button>
+        </div>
 
-  <footer>© 2025 Queue-Free Healthcare App</footer>
+        <div id="status" class="status-message"></div>
+      </form>
+    </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

@@ -1,37 +1,238 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Hospital Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard - Q-Free Health</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Q-Free Health</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="patient.html">Patient</a>
-      <a href="hospital.html">Dashboard</a>
-    </nav>
+    <div class="header-content">
+      <a href="index.html" class="logo">Q-Free Health</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="patient.html">Patient Portal</a>
+        <a href="hospital.html" class="active">Hospital Dashboard</a>
+        <a href="hospitals.html">Our Hospitals</a>
+      </nav>
+    </div>
   </header>
 
-  <h2>Hospital Live Queue (Demo)</h2>
+  <main>
+    <div class="page-header">
+      <h1>Hospital Management Dashboard</h1>
+      <p>Real-time patient queue and hospital operations management</p>
+    </div>
 
-  <div class="hospital-info">
-    <h3>🏥 City Clinic</h3>
-    <p><b>Address:</b> 22 Health Street, Chennai</p>
-    <p><b>Doctors:</b> Dr. Rao, Dr. Singh</p>
-    <p><b>Working Hours:</b> 8:00 AM – 6:00 PM</p>
-  </div>
+    <!-- Hospital Overview Cards -->
+    <div class="dashboard-overview">
+      <div class="overview-card">
+        <div class="card-icon"></div>
+        <div class="card-content">
+          <h3>Today's Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number" id="totalAppointments">24</span>
+              <span class="stat-label">Total Appointments</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="completedAppointments">18</span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="waitingAppointments">6</span>
+              <span class="stat-label">Waiting</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="emergencyCount">2</span>
+              <span class="stat-label">Emergency</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  <table id="queueTable">
-    <thead>
-      <tr><th>#</th><th>Patient Name</th><th>Doctor</th><th>Status</th><th>Action</th></tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+      <div class="overview-card">
+        <div class="card-icon"></div>
+        <div class="card-content">
+          <h3>Active Doctors</h3>
+          <div class="doctor-summary">
+            <div class="doctor-item">
+              <span class="doctor-name">Dr. S. Saravanan</span>
+              <span class="doctor-status status-available">Available</span>
+              <span class="patient-count">6 patients</span>
+            </div>
+            <div class="doctor-item">
+              <span class="doctor-name">Dr. M. Saleem</span>
+              <span class="doctor-status status-busy">Busy</span>
+              <span class="patient-count">8 patients</span>
+            </div>
+            <div class="doctor-item">
+              <span class="doctor-name">Dr. N. Sudha Balaji</span>
+              <span class="doctor-status status-available">Available</span>
+              <span class="patient-count">4 patients</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="overview-card">
+        <div class="card-icon"></div>
+        <div class="card-content">
+          <h3>Queue Status</h3>
+          <div class="queue-summary">
+            <div class="queue-item">
+              <span class="queue-label">Average Wait Time</span>
+              <span class="queue-value">18 mins</span>
+            </div>
+            <div class="queue-item">
+              <span class="queue-label">Current Queue</span>
+              <span class="queue-value">12 patients</span>
+            </div>
+            <div class="queue-item">
+              <span class="queue-label">Next Available</span>
+              <span class="queue-value">2:30 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h3>Quick Actions</h3>
+      <div class="actions-grid">
+        <button class="action-btn btn-emergency" onclick="addEmergency()">
+          <span class="action-icon"></span>
+          <span class="action-text">Add Emergency</span>
+        </button>
+        <button class="action-btn btn-refresh" onclick="refreshQueue()">
+          <span class="action-icon"></span>
+          <span class="action-text">Refresh Queue</span>
+        </button>
+        <button class="action-btn btn-export" onclick="exportData()">
+          <span class="action-icon"></span>
+          <span class="action-text">Export Report</span>
+        </button>
+        <button class="action-btn btn-announce" onclick="makeAnnouncement()">
+          <span class="action-icon"></span>
+          <span class="action-text">Announcement</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Real-time Queue Table -->
+    <div class="queue-section">
+      <div class="section-header">
+        <h3>Live Patient Queue</h3>
+        <div class="queue-controls">
+          <button class="btn btn-secondary" onclick="filterQueue('all')">All</button>
+          <button class="btn btn-secondary" onclick="filterQueue('waiting')">Waiting</button>
+          <button class="btn btn-secondary" onclick="filterQueue('in-progress')">In Progress</button>
+          <button class="btn btn-secondary" onclick="filterQueue('emergency')">Emergency</button>
+        </div>
+      </div>
+      
+      <div class="table-container">
+        <table class="queue-table" id="queueTable">
+          <thead>
+            <tr>
+              <th>Queue #</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Time</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody">
+            <!-- Dynamic content will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Doctor Availability -->
+    <div class="doctor-availability">
+      <h3>Doctor Availability & Schedules</h3>
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-info">
+            <h4>Dr. S. Saravanan</h4>
+            <p>Interventional Cardiologist</p>
+            <span class="availability-status available">Available Now</span>
+          </div>
+          <div class="doctor-stats">
+            <div class="stat">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Patients Today</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">15 min</span>
+              <span class="stat-label">Avg Time</span>
+            </div>
+          </div>
+          <div class="doctor-actions">
+            <button class="btn btn-sm btn-primary" onclick="callNextPatient('Dr. S. Saravanan')">Call Next</button>
+            <button class="btn btn-sm btn-secondary" onclick="markBreak('Dr. S. Saravanan')">Break</button>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-info">
+            <h4>Dr. M. Saleem</h4>
+            <p>Chief Orthopedic Surgeon</p>
+            <span class="availability-status busy">In Consultation</span>
+          </div>
+          <div class="doctor-stats">
+            <div class="stat">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Patients Today</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">22 min</span>
+              <span class="stat-label">Avg Time</span>
+            </div>
+          </div>
+          <div class="doctor-actions">
+            <button class="btn btn-sm btn-primary" disabled>In Session</button>
+            <button class="btn btn-sm btn-secondary" onclick="markBreak('Dr. M. Saleem')">Break</button>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-info">
+            <h4>Dr. N. Sudha Balaji</h4>
+            <p>Consultant Gynecologist</p>
+            <span class="availability-status available">Available Now</span>
+          </div>
+          <div class="doctor-stats">
+            <div class="stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Patients Today</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">18 min</span>
+              <span class="stat-label">Avg Time</span>
+            </div>
+          </div>
+          <div class="doctor-actions">
+            <button class="btn btn-sm btn-primary" onclick="callNextPatient('Dr. N. Sudha Balaji')">Call Next</button>
+            <button class="btn btn-sm btn-secondary" onclick="markBreak('Dr. N. Sudha Balaji')">Break</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="activity-section">
+      <h3>Recent Activity</h3>
+      <div class="activity-log" id="activityLog">
+        <!-- Dynamic activity content will be inserted here -->
+      </div>
+    </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
