@@ -13,29 +13,106 @@
       <nav>
         <a href="index.html" class="active">Home</a>
         <a href="patient.html">Patient Portal</a>
-        <a href="hospital.html">Hospital Dashboard</a>
+        <a href="hospital.html">Doctor Dashboard</a>
         <a href="hospitals.html">Our Hospitals</a>
+        <a href="pharmacy.html">Pharmacy Portal</a>
       </nav>
+      <div class="header-actions">
+        <button id="loginBtn" class="btn btn-secondary">LOGIN</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <div class="hero-section">
-      <div class="hero-content">
-        <h1>Q-Free Health</h1>
-        <p class="hero-subtitle">Advanced Healthcare Appointment Management</p>
-        <p class="hero-description">Transform your healthcare experience with our intelligent digital platform designed for seamless appointment booking, real-time queue management, and enhanced patient care coordination.</p>
-        
+    <section class="hero-section">
+      <div class="hero-content container">
+        <h1>Queue-Free Health</h1>
+        <p class="hero-subtitle">Reduce Waiting Time with Smart Appointments</p>
+        <p class="hero-description">Live Queue Tracking • Digital Prescriptions • Fast Pharmacy Flow</p>
+
         <div class="hero-actions">
-          <a href="patient.html" class="btn btn-primary">
-            Book Appointment
-          </a>
-          <a href="hospitals.html" class="btn btn-secondary">
-            Explore Network
-          </a>
+          <a href="patient.html" class="btn btn-primary">Book Appointment</a>
+          <button id="loginBtnHero" class="btn btn-secondary">Login Portal</button>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Role Cards -->
+    <section class="roles-section container">
+      <div class="roles-grid">
+        <div class="role-card">
+          <div class="role-emoji">👤</div>
+          <h3>Patient Portal</h3>
+          <p>Book appointments • Track token live • View prescriptions</p>
+          <button class="btn btn-primary login-role-btn" data-role="Patient">Login</button>
+        </div>
+        <div class="role-card">
+          <div class="role-emoji">👨‍⚕️</div>
+          <h3>Doctor Dashboard</h3>
+          <p>Manage queue • Call next patient • Issue digital prescription</p>
+          <button class="btn btn-primary login-role-btn" data-role="Doctor">Login</button>
+        </div>
+        <div class="role-card">
+          <div class="role-emoji">💊</div>
+          <h3>Pharmacy Portal</h3>
+          <p>View prescriptions • Dispense medicines • Manage stock</p>
+          <button class="btn btn-primary login-role-btn" data-role="Pharmacy">Login</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step-item">Book Appointment</div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">Get Token</div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">Doctor Consultation</div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">Pharmacy Pickup</div>
+      </div>
+    </section>
+
+    <!-- Trust / Stats -->
+    <section class="trust-section container">
+      <div class="trust-grid">
+        <div class="trust-card">✔ 70% Reduced Waiting Time</div>
+        <div class="trust-card">✔ Real-time Queue Updates</div>
+        <div class="trust-card">✔ Digital Prescription System</div>
+      </div>
+    </section>
+
+    
   </main>
+  <!-- Login Modal -->
+  <div id="loginModal" class="login-modal hidden">
+    <div class="login-inner">
+      <div class="login-left">
+        <div class="login-illustration">Healthcare Illustration</div>
+      </div>
+      <div class="login-right">
+        <button id="loginClose" class="btn btn-danger">Close</button>
+        <h3>Login to Portal</h3>
+        <form id="loginForm">
+          <label for="loginRole">Role</label>
+          <select id="loginRole" title="Select your role" aria-label="Role">
+            <option>Patient</option>
+            <option>Doctor</option>
+            <option>Pharmacy</option>
+          </select>
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" title="Email address">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" title="Password">
+          <div class="login-actions">
+            <button type="submit" class="btn btn-cta">Sign In</button>
+            <button type="button" id="demoLogin" class="btn btn-warning">Quick Demo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
